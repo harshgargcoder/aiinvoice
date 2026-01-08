@@ -1,0 +1,66 @@
+import mongoose from "mongoose";
+
+const businessProfileSchema = new mongoose.Schema(
+  {
+    owner: {
+      type: String,
+      required: true,
+      index: true,
+    },
+    businessName: {
+      type: String,
+      required: true,
+    },
+    email: {
+      type: String,
+      trim: true,
+      lowercase: true,
+      default: "",
+    },
+    address: {
+      type: String,
+      default: "",
+    },
+    phone: {
+      type: String,
+      default: "",
+    },
+    gst: {
+      type: String,
+      default: "",
+    },
+    signatureOwnerName: {
+      type: String,
+      default: "",
+    },
+    signatureOwnerTitle: {
+      type: String,
+      default: "",
+    },
+    defaultTaxPercent: {
+      type: Number,
+      default: 18,
+    },
+    logoUrl: {
+      type: String,
+      default: null,
+    },
+    stampUrl: {
+      type: String,
+      default: null,
+    },
+    signatureUrl: {
+      type: String,
+      default: null,
+    },
+  },
+  {
+    timestamps: true,
+  }
+);
+
+const BusinessProfile =
+  mongoose.models.BusinessProfile ||
+  mongoose.model("BusinessProfile", businessProfileSchema);
+
+export default BusinessProfile;
